@@ -10,6 +10,8 @@ services:
       MYSQL_USER: "${REMOTE_DB_USER:?}"
       MYSQL_PASSWORD: "${REMOTE_DB_PASSWORD:?}"
       EUREKA_SERVER_URL: "${EUREKA_SERVER_URL:-http://eureka:8761/eureka/}"
+      EUREKA_INSTANCE_HOSTNAME: "${EUREKA_INSTANCE_HOSTNAME:-clinic-service}"
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "false"
     networks: [app]
 networks:
   app:
