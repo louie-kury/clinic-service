@@ -24,6 +24,14 @@ class ClinicApiTest {
 	private HospitalRepository hospitals;
 
 	@Test
+	void publishesClinicOperationsAtGatewayDocsPath() throws Exception {
+		mvc.perform(get("/api/docs"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.paths['/api/clinic/hospitals'].get").exists())
+				.andExpect(jsonPath("$.paths['/api/clinic/veterinarians'].get").exists());
+	}
+
+	@Test
 	void searchesHospitalsByName() throws Exception {
 		hospitals.save(new HospitalEntity(1L, "h1000000-0000-4000-8000-000000000001", "서울", "서울특별시", null, "강남구",
 				"강남동물의료센터", "서울 강남구", "02-000-0000"));
